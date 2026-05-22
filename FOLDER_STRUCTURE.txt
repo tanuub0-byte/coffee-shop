@@ -1,0 +1,167 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║              CORRECT FOLDER STRUCTURE - COFFEE SHOP PROJECT           ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  📁 C:\                                                               ║
+║   └─ 📁 xampp\                                                        ║
+║       └─ 📁 htdocs\                    ← Apache Document Root        ║
+║           └─ 📁 coffee-shop\           ← YOUR PROJECT FOLDER         ║
+║               │                                                       ║
+║               ├─ 📁 admin\             ← ADMIN PANEL FOLDER          ║
+║               │   ├─ 📄 login.php      ← ADMIN LOGIN (IMPORTANT!)    ║
+║               │   ├─ 📄 index.php      ← Admin Dashboard             ║
+║               │   ├─ 📄 debug.php      ← Debug Tool                  ║
+║               │   ├─ 📄 test-connection.php                          ║
+║               │   ├─ 📄 products.php   ← Product Management          ║
+║               │   ├─ 📄 orders.php     ← Order Management            ║
+║               │   ├─ 📄 coupons.php    ← Coupon Management           ║
+║               │   └─ 📁 includes\                                    ║
+║               │       ├─ 📄 sidebar.php                              ║
+║               │       └─ 📄 topbar.php                               ║
+║               │                                                       ║
+║               ├─ 📁 assets\                                          ║
+║               │   ├─ 📁 css\                                         ║
+║               │   │   ├─ 📄 style.css                                ║
+║               │   │   └─ 📄 admin.css                                ║
+║               │   ├─ 📁 js\                                          ║
+║               │   │   └─ 📄 main.js                                  ║
+║               │   └─ 📁 images\                                      ║
+║               │                                                       ║
+║               ├─ 📁 includes\                                        ║
+║               │   ├─ 📄 header.php                                   ║
+║               │   └─ 📄 footer.php                                   ║
+║               │                                                       ║
+║               ├─ 📁 ajax\                                            ║
+║               │   ├─ 📄 cart.php                                     ║
+║               │   ├─ 📄 coupon.php                                   ║
+║               │   └─ 📄 wishlist.php                                 ║
+║               │                                                       ║
+║               ├─ 📁 payment\                                         ║
+║               │   ├─ 📄 stripe.php                                   ║
+║               │   └─ 📄 paypal.php                                   ║
+║               │                                                       ║
+║               ├─ 📁 uploads\           ← Product Images              ║
+║               │                                                       ║
+║               ├─ 📄 config.php         ← Database Config             ║
+║               ├─ 📄 index.php          ← Homepage                    ║
+║               ├─ 📄 shop.php           ← Shop Page                   ║
+║               ├─ 📄 product.php        ← Product Details             ║
+║               ├─ 📄 cart.php           ← Shopping Cart               ║
+║               ├─ 📄 checkout.php       ← Checkout Page               ║
+║               ├─ 📄 login.php          ← User Login                  ║
+║               ├─ 📄 register.php       ← User Registration           ║
+║               ├─ 📄 dashboard.php      ← User Dashboard              ║
+║               ├─ 📄 database.sql       ← Database File               ║
+║               ├─ 📄 check-setup.php    ← Setup Checker (NEW!)        ║
+║               └─ 📄 .htaccess          ← Apache Config               ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                          URL MAPPING                                  ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  File Location                          →  URL                       ║
+║  ─────────────────────────────────────────────────────────────────   ║
+║                                                                       ║
+║  htdocs\coffee-shop\index.php           →  localhost/coffee-shop/    ║
+║                                                                       ║
+║  htdocs\coffee-shop\admin\login.php     →  localhost/coffee-shop/    ║
+║                                            admin/login.php            ║
+║                                                                       ║
+║  htdocs\coffee-shop\admin\index.php     →  localhost/coffee-shop/    ║
+║                                            admin/index.php            ║
+║                                                                       ║
+║  htdocs\coffee-shop\shop.php            →  localhost/coffee-shop/    ║
+║                                            shop.php                   ║
+║                                                                       ║
+║  htdocs\coffee-shop\check-setup.php     →  localhost/coffee-shop/    ║
+║                                            check-setup.php            ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                    IMPORTANT FILE PATHS                               ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  Admin Login File:                                                   ║
+║  C:\xampp\htdocs\coffee-shop\admin\login.php                         ║
+║                                                                       ║
+║  Config File:                                                        ║
+║  C:\xampp\htdocs\coffee-shop\config.php                              ║
+║                                                                       ║
+║  Database File:                                                      ║
+║  C:\xampp\htdocs\coffee-shop\database.sql                            ║
+║                                                                       ║
+║  Setup Checker:                                                      ║
+║  C:\xampp\htdocs\coffee-shop\check-setup.php                         ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                    HOW TO VERIFY STRUCTURE                            ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  Method 1: Windows Explorer                                          ║
+║  ─────────────────────────────────────                               ║
+║  1. Open File Explorer                                               ║
+║  2. Navigate to: C:\xampp\htdocs\                                    ║
+║  3. You should see: coffee-shop folder                               ║
+║  4. Inside coffee-shop: admin folder should exist                    ║
+║  5. Inside admin: login.php should exist                             ║
+║                                                                       ║
+║  Method 2: Command Prompt                                            ║
+║  ─────────────────────────────────────                               ║
+║  Run this command:                                                   ║
+║  dir C:\xampp\htdocs\coffee-shop\admin\login.php                     ║
+║                                                                       ║
+║  If file exists, you'll see file details                             ║
+║  If not, you'll see "File Not Found"                                 ║
+║                                                                       ║
+║  Method 3: Setup Checker (EASIEST!)                                  ║
+║  ─────────────────────────────────────                               ║
+║  Open in browser:                                                    ║
+║  http://localhost/coffee-shop/check-setup.php                        ║
+║                                                                       ║
+║  This will automatically check everything!                           ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                    COMMON MISTAKES TO AVOID                           ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  ❌ WRONG: C:\xampp\htdocs\admin\login.php                           ║
+║  ✅ RIGHT: C:\xampp\htdocs\coffee-shop\admin\login.php               ║
+║                                                                       ║
+║  ❌ WRONG: C:\xampp\htdocs\coffee-shop\Login.php (capital L)         ║
+║  ✅ RIGHT: C:\xampp\htdocs\coffee-shop\admin\login.php               ║
+║                                                                       ║
+║  ❌ WRONG: C:\xampp\htdocs\coffeeshop\admin\login.php (no hyphen)    ║
+║  ✅ RIGHT: C:\xampp\htdocs\coffee-shop\admin\login.php               ║
+║                                                                       ║
+║  ❌ WRONG: C:\xampp\htdocs\coffee-shop\admin\login.php.txt           ║
+║  ✅ RIGHT: C:\xampp\htdocs\coffee-shop\admin\login.php               ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                    QUICK VERIFICATION STEPS                           ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  Step 1: Check XAMPP is running                                      ║
+║  [ ] Apache - Green (Running)                                        ║
+║  [ ] MySQL - Green (Running)                                         ║
+║                                                                       ║
+║  Step 2: Check folder exists                                         ║
+║  [ ] C:\xampp\htdocs\coffee-shop\ exists                             ║
+║                                                                       ║
+║  Step 3: Check admin folder exists                                   ║
+║  [ ] C:\xampp\htdocs\coffee-shop\admin\ exists                       ║
+║                                                                       ║
+║  Step 4: Check login.php exists                                      ║
+║  [ ] C:\xampp\htdocs\coffee-shop\admin\login.php exists              ║
+║                                                                       ║
+║  Step 5: Test URL                                                    ║
+║  [ ] http://localhost/coffee-shop/check-setup.php works              ║
+║                                                                       ║
+║  Step 6: Access admin login                                          ║
+║  [ ] http://localhost/coffee-shop/admin/login.php works              ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+                    🎯 QUICK FIX: RUN SETUP CHECKER
+                    
+                    http://localhost/coffee-shop/check-setup.php
+                    
+                    This will tell you exactly what's wrong!

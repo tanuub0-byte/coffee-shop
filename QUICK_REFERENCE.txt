@@ -1,0 +1,267 @@
+========================================
+COFFEE SHOP - QUICK REFERENCE CARD
+========================================
+
+📌 CURRENCY FORMATTING
+========================================
+Use these functions everywhere:
+
+formatPrice($amount)
+formatPriceIndian($amount)
+
+Examples:
+<?php echo formatPrice(1200); ?>
+Output: ₹1,200.00
+
+<?php echo formatPriceIndian(125000); ?>
+Output: ₹1,25,000.00
+
+========================================
+🎯 WISHLIST FUNCTIONS
+========================================
+
+JavaScript (Frontend):
+----------------------
+// Add/toggle wishlist
+addToWishlist(productId);
+
+// Update count
+updateWishlistCount();
+
+// Animate heart
+animateHeart(button, isActive);
+
+PHP (Backend):
+--------------
+// Check if in wishlist
+$stmt = $pdo->prepare("SELECT id FROM wishlist WHERE user_id = ? AND product_id = ?");
+$stmt->execute([$user_id, $product_id]);
+$in_wishlist = $stmt->fetch() ? true : false;
+
+// Get wishlist count
+$stmt = $pdo->prepare("SELECT COUNT(*) as count FROM wishlist WHERE user_id = ?");
+$stmt->execute([$user_id]);
+$count = $stmt->fetch()['count'];
+
+========================================
+🔒 SECURITY FUNCTIONS
+========================================
+
+// Generate CSRF token
+$token = generateCSRFToken();
+
+// Verify CSRF token
+if(verifyCSRFToken($_POST['csrf_token'])) {
+    // Process request
+}
+
+// Sanitize input
+$clean = sanitize($_POST['input']);
+
+// Check login
+if(isLoggedIn()) {
+    // User is logged in
+}
+
+// Check admin
+if(isAdmin()) {
+    // User is admin
+}
+
+========================================
+📁 KEY FILES
+========================================
+
+Configuration:
+- config.php (currency, database, functions)
+
+Wishlist:
+- wishlist.php (main page)
+- ajax/wishlist.php (AJAX handler)
+- assets/js/main.js (JavaScript functions)
+
+Templates:
+- includes/header.php (navigation with wishlist icon)
+- includes/footer.php
+
+Admin:
+- admin/products.php (product list)
+- admin/add-product.php (add product)
+- admin/edit-product.php (edit product)
+
+========================================
+🧪 TESTING
+========================================
+
+Test Wishlist:
+1. Visit: http://localhost/coffee-shop/test-wishlist-system.php
+2. Check all tests pass
+3. Visit: http://localhost/coffee-shop/wishlist.php
+
+Test Currency:
+1. Browse shop: http://localhost/coffee-shop/shop.php
+2. Check all prices show ₹
+3. Check Indian formatting (1,25,000)
+
+========================================
+🐛 TROUBLESHOOTING
+========================================
+
+Wishlist table missing?
+→ Visit wishlist.php - auto-creates
+
+Currency not showing?
+→ Use formatPrice() or formatPriceIndian()
+
+CSRF error?
+→ Check generateCSRFToken() in form
+
+Wishlist count not updating?
+→ Call updateWishlistCount() after AJAX
+
+Heart icon not animating?
+→ Check animateHeart() function
+
+========================================
+📊 DATABASE QUERIES
+========================================
+
+Check wishlist table:
+SHOW TABLES LIKE 'wishlist';
+
+View table structure:
+DESCRIBE wishlist;
+
+Count wishlist items:
+SELECT COUNT(*) FROM wishlist;
+
+View all wishlist items:
+SELECT w.*, u.username, p.name 
+FROM wishlist w
+JOIN users u ON w.user_id = u.id
+JOIN products p ON w.product_id = p.id;
+
+========================================
+🎨 CSS CLASSES
+========================================
+
+Wishlist heart button:
+.wishlist-heart
+.wishlist-heart.active
+.wishlist-heart:hover
+
+Wishlist badge:
+.wishlist-badge
+.cart-badge
+
+Product card:
+.product-card
+.product-image
+.product-info
+.product-price
+
+========================================
+🔗 IMPORTANT URLS
+========================================
+
+Frontend:
+- Home: /coffee-shop/
+- Shop: /coffee-shop/shop.php
+- Wishlist: /coffee-shop/wishlist.php
+- Cart: /coffee-shop/cart.php
+- Product: /coffee-shop/product.php?id=X
+
+Admin:
+- Dashboard: /coffee-shop/admin/
+- Products: /coffee-shop/admin/products.php
+- Add Product: /coffee-shop/admin/add-product.php
+- Orders: /coffee-shop/admin/orders.php
+
+AJAX:
+- Cart: /coffee-shop/ajax/cart.php
+- Wishlist: /coffee-shop/ajax/wishlist.php
+- Coupon: /coffee-shop/ajax/coupon.php
+
+========================================
+✅ CHECKLIST
+========================================
+
+Currency:
+[✓] Config.php updated
+[✓] formatPrice() function created
+[✓] All pages use ₹
+[✓] Indian number format
+[✓] Admin panel updated
+
+Wishlist:
+[✓] Database table created
+[✓] wishlist.php page created
+[✓] AJAX handler created
+[✓] JavaScript functions added
+[✓] Header icon added
+[✓] Heart icons on products
+[✓] Auto-installation working
+[✓] Error handling complete
+
+Security:
+[✓] CSRF protection
+[✓] SQL injection prevention
+[✓] Input sanitization
+[✓] Login verification
+[✓] Admin verification
+
+========================================
+📞 SUPPORT
+========================================
+
+Documentation:
+- IMPLEMENTATION_COMPLETE.md (full details)
+- WISHLIST_SYSTEM_GUIDE.md (wishlist guide)
+- WISHLIST_FIX_SUMMARY.txt (quick summary)
+
+Testing:
+- test-wishlist-system.php (automated tests)
+
+Installation:
+- wishlist_table_install.sql (manual SQL)
+
+========================================
+🚀 DEPLOYMENT
+========================================
+
+1. Upload all files to server
+2. Update config.php with production database
+3. Visit wishlist.php to auto-create table
+4. Test all functionality
+5. Go live!
+
+========================================
+✨ FEATURES
+========================================
+
+Currency:
+✓ Indian Rupee (₹)
+✓ Indian number format (1,25,000)
+✓ Automatic formatting
+✓ Consistent everywhere
+
+Wishlist:
+✓ Add/remove products
+✓ Toggle functionality
+✓ Real-time count
+✓ Heart animations
+✓ AJAX (no reload)
+✓ Login required
+✓ Empty state
+✓ Auto-installation
+
+Security:
+✓ CSRF tokens
+✓ Prepared statements
+✓ Input sanitization
+✓ Authentication
+✓ Authorization
+
+========================================
+END OF QUICK REFERENCE
+========================================

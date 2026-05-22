@@ -1,0 +1,128 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                  ADMIN LOGIN QUICK FIX GUIDE                     ║
+║              AURÉLIA COFFEE LOUNGE - Admin Panel                 ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📋 PROBLEM: Admin login not working
+
+🔧 QUICK FIX (3 STEPS):
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 1: RUN DIAGNOSTIC TOOL                                     │
+└──────────────────────────────────────────────────────────────────┘
+Open in browser:
+→ http://localhost/coffee-shop/admin/login-test.php
+
+This will automatically:
+✓ Check database connection
+✓ Verify admin user exists
+✓ Create admin user if missing
+✓ Fix password hash
+✓ Test login flow
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 2: LOGIN TO ADMIN PANEL                                    │
+└──────────────────────────────────────────────────────────────────┘
+URL: http://localhost/coffee-shop/admin/login.php
+
+Credentials:
+📧 Email: admin@aureliacoffee.com
+🔑 Password: admin123
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 3: VERIFY ACCESS                                           │
+└──────────────────────────────────────────────────────────────────┘
+After login, you should see:
+✓ Admin Dashboard
+✓ Statistics cards (Sales, Orders, Users, Products)
+✓ Sidebar menu with all admin options
+✓ Your name in top bar
+
+═══════════════════════════════════════════════════════════════════
+
+🆘 STILL NOT WORKING?
+
+Option A: Reset Password
+→ http://localhost/coffee-shop/admin/reset-password.php
+
+Option B: Manual Database Fix
+1. Open phpMyAdmin: http://localhost/phpmyadmin
+2. Select database: aurelia_coffee
+3. Click SQL tab
+4. Run this query:
+
+UPDATE users 
+SET password = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi' 
+WHERE email = 'admin@aureliacoffee.com';
+
+5. Try login again with password: admin123
+
+═══════════════════════════════════════════════════════════════════
+
+📁 IMPORTANT FILES:
+
+Admin Login:     coffee-shop/admin/login.php
+Admin Dashboard: coffee-shop/admin/index.php
+Config File:     coffee-shop/config.php
+Diagnostic Tool: coffee-shop/admin/login-test.php
+Password Reset:  coffee-shop/admin/reset-password.php
+
+═══════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST BEFORE TESTING:
+
+□ XAMPP Apache is running (green in XAMPP Control Panel)
+□ XAMPP MySQL is running (green in XAMPP Control Panel)
+□ Database 'aurelia_coffee' exists
+□ Imported database_fresh.sql file
+□ Browser cookies are enabled
+□ Not using incognito mode (or clear cookies first)
+
+═══════════════════════════════════════════════════════════════════
+
+🔐 ALL ADMIN PAGES:
+
+Dashboard:       /admin/index.php
+Products:        /admin/products.php
+Add Product:     /admin/add-product.php
+Edit Product:    /admin/edit-product.php
+Categories:      /admin/categories.php
+Orders:          /admin/orders.php
+Order Details:   /admin/order-details.php
+Users:           /admin/users.php
+Reviews:         /admin/reviews.php
+Coupons:         /admin/coupons.php
+Newsletter:      /admin/newsletter.php
+Settings:        /admin/settings.php
+
+═══════════════════════════════════════════════════════════════════
+
+💡 COMMON ERRORS & SOLUTIONS:
+
+Error: "Invalid email or password"
+→ Run diagnostic tool or reset password
+
+Error: "Database connection failed"
+→ Check MySQL is running in XAMPP
+→ Verify database name in config.php
+
+Error: "Page not found (404)"
+→ Check URL: http://localhost/coffee-shop/admin/login.php
+→ Verify files are in htdocs/coffee-shop folder
+
+Error: Blank white page
+→ Enable error display in PHP
+→ Check Apache error logs
+
+═══════════════════════════════════════════════════════════════════
+
+📞 NEED MORE HELP?
+
+Read full guide: ADMIN_LOGIN_FIX.md
+Check setup guide: SETUP_GUIDE.md
+View credentials: LOGIN_CREDENTIALS.txt
+
+═══════════════════════════════════════════════════════════════════
+
+Created: 2026
+Version: 1.0

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login Help Center - AURÉLIA COFFEE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #014421, #111111);
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #C6A961;
+        }
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        .tool-icon {
+            font-size: 3rem;
+            color: #C6A961;
+            margin-bottom: 15px;
+        }
+        .tool-title {
+            color: #014421;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .tool-description {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .btn-tool {
+            background: linear-gradient(135deg, #014421, #016b32);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-tool:hover {
+            background: linear-gradient(135deg, #016b32, #014421);
+            color: white;
+            transform: scale(1.05);
+        }
+        .credentials-box {
+            background: #f8f9fa;
+            border-left: 4px solid #C6A961;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .quick-links {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .badge-recommended {
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <i class="fas fa-coffee" style="font-size: 4rem; color: #C6A961;"></i>
+        <h1>AURÉLIA COFFEE</h1>
+        <p>Admin Login Help Center</p>
+    </div>
+    
+    <div class="credentials-box">
+        <h4><i class="fas fa-key"></i> Default Admin Credentials</h4>
+        <p class="mb-1"><strong>URL:</strong> <code>http://localhost/coffee-shop/admin/login.php</code></p>
+        <p class="mb-1"><strong>Email:</strong> <code>admin@aureliacoffee.com</code></p>
+        <p class="mb-0"><strong>Password:</strong> <code>admin123</code></p>
+    </div>
+    
+    <div class="row">
+        <!-- Tool 1: Verify Login -->
+        <div class="col-md-6">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-shield-check"></i>
+                </div>
+                <div class="tool-title">
+                    Verify Login System
+                    <span class="badge-recommended">RECOMMENDED</span>
+                </div>
+                <div class="tool-description">
+                    Comprehensive verification tool that checks everything and auto-fixes issues. 
+                    Tests database, admin user, password hash, and complete login flow.
+                </div>
+                <a href="admin/verify-login.php" class="btn btn-tool">
+                    <i class="fas fa-play-circle"></i> Run Verification
+                </a>
+            </div>
+        </div>
+        
+        <!-- Tool 2: Login Test -->
+        <div class="col-md-6">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-vial"></i>
+                </div>
+                <div class="tool-title">
+                    Diagnostic Tool
+                </div>
+                <div class="tool-description">
+                    Detailed diagnostic tool that tests each component separately. 
+                    Creates admin user if missing and fixes password hash automatically.
+                </div>
+                <a href="admin/login-test.php" class="btn btn-tool">
+                    <i class="fas fa-microscope"></i> Run Diagnostics
+                </a>
+            </div>
+        </div>
+        
+        <!-- Tool 3: Reset Password -->
+        <div class="col-md-6">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="tool-title">
+                    Reset Password
+                </div>
+                <div class="tool-description">
+                    Forgot your admin password? Use this tool to reset it. 
+                    Enter your email and new password to update credentials.
+                </div>
+                <a href="admin/reset-password.php" class="btn btn-tool">
+                    <i class="fas fa-redo"></i> Reset Password
+                </a>
+            </div>
+        </div>
+        
+        <!-- Tool 4: Admin Login -->
+        <div class="col-md-6">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <div class="tool-title">
+                    Admin Login
+                </div>
+                <div class="tool-description">
+                    Go directly to the admin login page. 
+                    Use the default credentials shown above to access the admin panel.
+                </div>
+                <a href="admin/login.php" class="btn btn-tool">
+                    <i class="fas fa-arrow-right"></i> Go to Login
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quick-links mt-4">
+        <h4 class="mb-4"><i class="fas fa-link"></i> Quick Links</h4>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h6><i class="fas fa-home"></i> Website</h6>
+                <a href="index.php" class="text-decoration-none">Homepage</a><br>
+                <a href="shop.php" class="text-decoration-none">Shop</a><br>
+                <a href="login.php" class="text-decoration-none">User Login</a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6><i class="fas fa-shield-alt"></i> Admin Panel</h6>
+                <a href="admin/index.php" class="text-decoration-none">Dashboard</a><br>
+                <a href="admin/products.php" class="text-decoration-none">Products</a><br>
+                <a href="admin/orders.php" class="text-decoration-none">Orders</a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6><i class="fas fa-database"></i> Database</h6>
+                <a href="http://localhost/phpmyadmin" target="_blank" class="text-decoration-none">phpMyAdmin</a><br>
+                <a href="check-setup.php" class="text-decoration-none">Setup Checker</a><br>
+                <a href="xampp-diagnostic.html" class="text-decoration-none">XAMPP Diagnostic</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quick-links mt-4">
+        <h4 class="mb-4"><i class="fas fa-book"></i> Documentation</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-file-alt text-primary"></i> <strong>ADMIN_LOGIN_FIX.md</strong> - Complete guide</li>
+                    <li><i class="fas fa-file-alt text-success"></i> <strong>ADMIN_QUICK_FIX.txt</strong> - Quick reference</li>
+                    <li><i class="fas fa-file-alt text-info"></i> <strong>ADMIN_TOOLS_SUMMARY.md</strong> - Tools overview</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-file-alt text-warning"></i> <strong>LOGIN_CREDENTIALS.txt</strong> - All credentials</li>
+                    <li><i class="fas fa-file-alt text-danger"></i> <strong>DATABASE_SETUP_GUIDE.md</strong> - Database setup</li>
+                    <li><i class="fas fa-file-alt text-secondary"></i> <strong>SETUP_GUIDE.md</strong> - General setup</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="alert alert-info mt-4" style="background: white; border-left: 4px solid #17a2b8;">
+        <h5><i class="fas fa-info-circle"></i> Troubleshooting Steps</h5>
+        <ol>
+            <li>Run the <strong>Verify Login System</strong> tool first</li>
+            <li>If issues persist, use the <strong>Diagnostic Tool</strong></li>
+            <li>If you forgot password, use <strong>Reset Password</strong></li>
+            <li>Check that XAMPP Apache and MySQL are running</li>
+            <li>Verify database 'aurelia_coffee' exists in phpMyAdmin</li>
+            <li>Clear browser cookies and try again</li>
+        </ol>
+    </div>
+    
+    <div class="text-center mt-4">
+        <p style="color: white;">
+            <i class="fas fa-coffee"></i> AURÉLIA COFFEE LOUNGE - Premium Coffee Experience
+        </p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

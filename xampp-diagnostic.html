@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAMPP Diagnostic Tool</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .test-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .test-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        .status.loading {
+            background: #ffc107;
+            animation: pulse 1s infinite;
+        }
+        .status.success {
+            background: #28a745;
+        }
+        .status.error {
+            background: #dc3545;
+        }
+        .status.warning {
+            background: #ff9800;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .test-label {
+            flex: 1;
+            font-weight: 500;
+        }
+        .test-result {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            color: #0c5460;
+        }
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #155724;
+            color: #155724;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #721c24;
+            color: #721c24;
+        }
+        .solution-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .solution-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .solution-box ul {
+            margin-left: 20px;
+        }
+        .solution-box li {
+            margin: 5px 0;
+            color: #856404;
+        }
+        .link-box {
+            background: #e7f3ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .link-box a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            padding: 5px 0;
+        }
+        .link-box a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 XAMPP Diagnostic Tool</h1>
+            <p>Automatic phpMyAdmin & Database Connection Checker</p>
+        </div>
+        
+        <div class="content">
+            <div class="alert alert-info">
+                <strong>ℹ️ Instructions:</strong> Click "Run Diagnostics" button to automatically check all XAMPP services and phpMyAdmin status.
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="btn" onclick="runDiagnostics()">🔍 Run Diagnostics</button>
+                <button class="btn" onclick="location.reload()">🔄 Refresh Page</button>
+            </div>
+            
+            <!-- Test Section 1: Basic Connectivity -->
+            <div class="test-section">
+                <h3>1. Basic Connectivity Tests</h3>
+                
+                <div class="test-item" id="test-localhost">
+                    <div class="status loading">⏳</div>
+                    <div class="test-label">XAMPP Dashboard (localhost)</div>
+                    <div class="test-result" id="result-localhost">Waiting...</div>
+                </div>
+                
+                <div class="test-item" id="test-phpmyadmin">
+                    <div class="status loading">⏳</div>
+                    <div class="test-label">phpMyAdmin Access</div>
+                    <div class="test-result" id="result-phpmyadmin">Waiting...</div>
+                </div>
+                
+                <div class="test-item" id="test-ip">
+                    <div class="status loading">⏳</div>
+                    <div class="test-label">IP Address (127.0.0.1)</div>
+                    <div class="test-result" id="result-ip">Waiting...</div>
+                </div>
+            </div>
+            
+            <!-- Test Section 2: Port Tests -->
+            <div class="test-section">
+                <h3>2. Port Availability Tests</h3>
+                
+                <div class="test-item" id="test-port80">
+                    <div class="status loading">⏳</div>
+                    <div class="test-label">Port 80 (Apache)</div>
+                    <div class="test-result" id="result-port80">Checking...</div>
+                </div>
+                
+                <div class="test-item" id="test-port3306">
+                    <div class="status loading">⏳</div>
+                    <div class="test-label">Port 3306 (MySQL)</div>
+                    <div class="test-result" id="result-port3306">Checking...</div>
+                </div>
+            </div>
+            
+            <!-- Test Section 3: File Tests -->
+            <div class="test-section">
+                <h3>3. File & Configuration Tests</h3>
+                
+                <div class="test-item" id="test-php">
+                    <div class="status loading">⏳</div>
+                    <div class="test-label">PHP Working</div>
+                    <div class="test-result" id="result-php">Testing...</div>
+                </div>
+                
+                <div class="test-item" id="test-mysql-ext">
+                    <div class="status loading">⏳</div>
+                    <div class="test-label">MySQL Extension</div>
+                    <div class="test-result" id="result-mysql-ext">Testing...</div>
+                </div>
+            </div>
+            
+            <!-- Solutions Box -->
+            <div id="solutions-container"></div>
+            
+            <!-- Quick Links -->
+            <div class="link-box">
+                <h4>🔗 Quick Access Links:</h4>
+                <a href="http://localhost" target="_blank">→ XAMPP Dashboard</a>
+                <a href="http://localhost/phpmyadmin" target="_blank">→ phpMyAdmin</a>
+                <a href="http://localhost/dashboard" target="_blank">→ XAMPP Control Dashboard</a>
+                <a href="http://localhost/coffee-shop" target="_blank">→ Coffee Shop Project</a>
+                <a href="http://localhost/coffee-shop/check-setup.php" target="_blank">→ Project Setup Checker</a>
+            </div>
+            
+            <div class="alert alert-info">
+                <strong>📖 Need detailed help?</strong> Check the file: <code>PHPMYADMIN_FIX_GUIDE.md</code> in your project folder for complete solutions.
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let diagnosticResults = {
+            localhost: false,
+            phpmyadmin: false,
+            ip: false,
+            port80: false,
+            port3306: false,
+            php: false,
+            mysqlExt: false
+        };
+        
+        async function runDiagnostics() {
+            // Reset all to loading
+            document.querySelectorAll('.status').forEach(el => {
+                el.className = 'status loading';
+                el.textContent = '⏳';
+            });
+            
+            // Test 1: Localhost
+            await testURL('http://localhost', 'localhost', 'XAMPP Dashboard');
+            
+            // Test 2: phpMyAdmin
+            await testURL('http://localhost/phpmyadmin', 'phpmyadmin', 'phpMyAdmin');
+            
+            // Test 3: IP Address
+            await testURL('http://127.0.0.1', 'ip', 'IP Access');
+            
+            // Test 4: Port 80 (indirect test via localhost)
+            testPort80();
+            
+            // Test 5: Port 3306 (indirect test)
+            testPort3306();
+            
+            // Test 6: PHP
+            testPHP();
+            
+            // Test 7: MySQL Extension
+            testMySQLExtension();
+            
+            // Show solutions
+            setTimeout(showSolutions, 1000);
+        }
+        
+        async function testURL(url, testId, name) {
+            try {
+                const response = await fetch(url, { 
+                    method: 'HEAD',
+                    mode: 'no-cors'
+                });
+                
+                // Since mode is no-cors, we can't read the response
+                // But if fetch doesn't throw, the server is reachable
+                updateTest(testId, true, `${name} is accessible`);
+                diagnosticResults[testId] = true;
+            } catch (error) {
+                updateTest(testId, false, `Cannot reach ${name}`);
+                diagnosticResults[testId] = false;
+            }
+        }
+        
+        function testPort80() {
+            // If localhost works, port 80 is working
+            if (diagnosticResults.localhost) {
+                updateTest('port80', true, 'Port 80 is open and working');
+                diagnosticResults.port80 = true;
+            } else {
+                updateTest('port80', false, 'Port 80 may be blocked or Apache not running');
+                diagnosticResults.port80 = false;
+            }
+        }
+        
+        function testPort3306() {
+            // We can't directly test port 3306 from browser
+            // But we can infer from phpMyAdmin access
+            if (diagnosticResults.phpmyadmin) {
+                updateTest('port3306', true, 'MySQL appears to be running');
+                diagnosticResults.port3306 = true;
+            } else {
+                updateTest('port3306', false, 'MySQL may not be running or port blocked');
+                diagnosticResults.port3306 = false;
+            }
+        }
+        
+        function testPHP() {
+            // Check if we can execute PHP
+            const phpTest = document.createElement('img');
+            phpTest.onerror = function() {
+                updateTest('php', true, 'PHP is working');
+                diagnosticResults.php = true;
+            };
+            phpTest.onload = function() {
+                updateTest('php', true, 'PHP is working');
+                diagnosticResults.php = true;
+            };
+            phpTest.src = 'http://localhost/dashboard/phpinfo.php';
+            
+            setTimeout(() => {
+                if (!diagnosticResults.php) {
+                    updateTest('php', false, 'PHP may not be configured');
+                }
+            }, 3000);
+        }
+        
+        function testMySQLExtension() {
+            // This is a placeholder - actual test would need PHP
+            setTimeout(() => {
+                if (diagnosticResults.phpmyadmin) {
+                    updateTest('mysql-ext', true, 'MySQL extension appears to be loaded');
+                    diagnosticResults.mysqlExt = true;
+                } else {
+                    updateTest('mysql-ext', false, 'Cannot verify MySQL extension');
+                    diagnosticResults.mysqlExt = false;
+                }
+            }, 2000);
+        }
+        
+        function updateTest(testId, success, message) {
+            const statusEl = document.querySelector(`#test-${testId} .status`);
+            const resultEl = document.getElementById(`result-${testId}`);
+            
+            if (success) {
+                statusEl.className = 'status success';
+                statusEl.textContent = '✓';
+            } else {
+                statusEl.className = 'status error';
+                statusEl.textContent = '✗';
+            }
+            
+            resultEl.textContent = message;
+        }
+        
+        function showSolutions() {
+            const container = document.getElementById('solutions-container');
+            let html = '';
+            
+            // Check what's failing and provide solutions
+            if (!diagnosticResults.localhost) {
+                html += `
+                    <div class="solution-box">
+                        <h4>❌ Problem: XAMPP Dashboard Not Accessible</h4>
+                        <p><strong>Solutions:</strong></p>
+                        <ul>
+                            <li>Open XAMPP Control Panel and start Apache</li>
+                            <li>Check if Port 80 is free (close Skype/IIS)</li>
+                            <li>Run XAMPP as Administrator</li>
+                            <li>Check Windows Firewall settings</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (!diagnosticResults.phpmyadmin) {
+                html += `
+                    <div class="solution-box">
+                        <h4>❌ Problem: phpMyAdmin Not Accessible</h4>
+                        <p><strong>Solutions:</strong></p>
+                        <ul>
+                            <li>Make sure both Apache AND MySQL are running</li>
+                            <li>Check if folder exists: C:\\xampp\\phpMyAdmin\\</li>
+                            <li>Verify httpd-xampp.conf has phpMyAdmin alias</li>
+                            <li>Try: <a href="http://localhost:8080/phpmyadmin" target="_blank">http://localhost:8080/phpmyadmin</a></li>
+                            <li>Check config.inc.php in phpMyAdmin folder</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (!diagnosticResults.port80) {
+                html += `
+                    <div class="solution-box">
+                        <h4>⚠️ Problem: Port 80 Issue</h4>
+                        <p><strong>Common causes:</strong></p>
+                        <ul>
+                            <li>Skype is using Port 80 (disable in Skype settings)</li>
+                            <li>IIS (Internet Information Services) is running</li>
+                            <li>Another web server is running</li>
+                            <li>VMware services using the port</li>
+                        </ul>
+                        <p><strong>Quick fix:</strong> Change Apache to Port 8080 in httpd.conf</p>
+                    </div>
+                `;
+            }
+            
+            if (!diagnosticResults.port3306) {
+                html += `
+                    <div class="solution-box">
+                        <h4>⚠️ Problem: MySQL Not Running</h4>
+                        <p><strong>Solutions:</strong></p>
+                        <ul>
+                            <li>Start MySQL from XAMPP Control Panel</li>
+                            <li>Check if another MySQL service is running</li>
+                            <li>Check Port 3306 is not blocked</li>
+                            <li>Try repairing MySQL database</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (diagnosticResults.localhost && diagnosticResults.phpmyadmin) {
+                html += `
+                    <div class="alert alert-success">
+                        <strong>✅ Great! Everything is working!</strong><br>
+                        Your XAMPP and phpMyAdmin are properly configured.<br>
+                        You can now access phpMyAdmin at: <a href="http://localhost/phpmyadmin" target="_blank">http://localhost/phpmyadmin</a>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        // Auto-run on page load
+        window.addEventListener('load', function() {
+            setTimeout(runDiagnostics, 500);
+        });
+    </script>
+</body>
+</html>

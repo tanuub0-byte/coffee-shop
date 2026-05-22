@@ -1,0 +1,157 @@
+═══════════════════════════════════════════════════════════════
+  COFFEE HEAVEN - NEW FEATURES QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+🎉 FEATURES ADDED:
+1. User Review System
+2. Invoice Management System
+
+═══════════════════════════════════════════════════════════════
+📦 STEP 1: DATABASE SETUP (REQUIRED)
+═══════════════════════════════════════════════════════════════
+
+1. Open phpMyAdmin: http://localhost/phpmyadmin
+2. Select database: aurelia_coffee
+3. Click "SQL" tab
+4. Copy this SQL and execute:
+
+CREATE TABLE IF NOT EXISTS `reviews` (
+  `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT UNSIGNED NOT NULL,
+  `product_id` INT UNSIGNED NOT NULL,
+  `rating` TINYINT NOT NULL CHECK (rating >= 1 AND rating <= 5),
+  `review_text` TEXT NOT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `unique_user_product_review` (`user_id`, `product_id`),
+  INDEX `idx_product` (`product_id`),
+  INDEX `idx_user` (`user_id`),
+  INDEX `idx_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+5. Click "Go"
+6. Done! ✅
+
+═══════════════════════════════════════════════════════════════
+✅ STEP 2: VERIFY FILES
+═══════════════════════════════════════════════════════════════
+
+Check these NEW files exist:
+✓ ajax/review.php
+✓ my-reviews.php
+✓ invoices.php
+✓ invoice-view.php
+✓ invoice-pdf.php
+✓ invoice-pdf-template.php
+
+Check these files were UPDATED:
+✓ product.php
+✓ dashboard.php
+✓ orders.php
+
+═══════════════════════════════════════════════════════════════
+🧪 STEP 3: TEST THE FEATURES
+═══════════════════════════════════════════════════════════════
+
+TEST REVIEW SYSTEM:
+-------------------
+1. Login as user
+2. Go to any product page
+3. Scroll down to "Customer Reviews"
+4. Fill review form and submit
+5. Go to Dashboard → My Reviews
+6. You should see your review!
+
+TEST INVOICE SYSTEM:
+-------------------
+1. Login as user
+2. Go to Dashboard → My Invoices
+3. Click "View Invoice" on any order
+4. Invoice opens in new tab
+5. Click "Download PDF" to save
+6. Done! ✅
+
+═══════════════════════════════════════════════════════════════
+🎨 NEW MENU ITEMS IN DASHBOARD
+═══════════════════════════════════════════════════════════════
+
+User Dashboard Sidebar now has:
+• Dashboard
+• My Orders (now with invoice buttons!)
+• My Invoices ← NEW!
+• My Reviews ← NEW!
+• Edit Profile
+• Wishlist
+• Logout
+
+═══════════════════════════════════════════════════════════════
+📋 FEATURES OVERVIEW
+═══════════════════════════════════════════════════════════════
+
+REVIEW SYSTEM:
+--------------
+✓ Add review on product page
+✓ Star rating (1-5 stars)
+✓ View all your reviews
+✓ Delete your reviews
+✓ One review per product per user
+✓ Login required
+
+INVOICE SYSTEM:
+--------------
+✓ View all order invoices
+✓ Professional invoice layout
+✓ Coffee Heaven branding
+✓ Download as PDF
+✓ Print-friendly design
+✓ Secure (users see only their invoices)
+
+═══════════════════════════════════════════════════════════════
+🔒 SECURITY FEATURES
+═══════════════════════════════════════════════════════════════
+
+✓ Login required for all features
+✓ Users can only see their own data
+✓ SQL injection protection
+✓ XSS protection
+✓ Input validation
+✓ One review per product per user
+
+═══════════════════════════════════════════════════════════════
+💡 OPTIONAL: ENABLE PDF AUTO-DOWNLOAD
+═══════════════════════════════════════════════════════════════
+
+To enable automatic PDF generation:
+
+Option 1 - Using Composer (Recommended):
+cd /path/to/coffee-shop
+composer require dompdf/dompdf
+
+Option 2 - Browser Print to PDF (No installation):
+Users can use Ctrl+P → Save as PDF
+
+═══════════════════════════════════════════════════════════════
+🐛 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Problem: Reviews not submitting
+Solution: Check if 'reviews' table exists in database
+
+Problem: Invoice not found
+Solution: Make sure you're logged in and order belongs to you
+
+Problem: PDF not downloading
+Solution: Install DomPDF or use browser print to PDF
+
+═══════════════════════════════════════════════════════════════
+✨ THAT'S IT!
+═══════════════════════════════════════════════════════════════
+
+Your Coffee Heaven website now has:
+✅ Complete Review System
+✅ Complete Invoice System
+✅ Professional Design
+✅ Secure Implementation
+
+For detailed documentation, see: IMPLEMENTATION_GUIDE.md
+
+═══════════════════════════════════════════════════════════════

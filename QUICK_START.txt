@@ -1,0 +1,143 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                  AURÉLIA COFFEE LOUNGE - QUICK START                  ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  🚀 ADMIN PANEL ACCESS (3 STEPS)                                     ║
+║                                                                       ║
+║  Step 1: Start XAMPP                                                 ║
+║  ├─ Open XAMPP Control Panel                                         ║
+║  ├─ Click "Start" for Apache (wait for green)                        ║
+║  └─ Click "Start" for MySQL (wait for green)                         ║
+║                                                                       ║
+║  Step 2: Setup Database (First Time Only)                            ║
+║  ├─ Go to: http://localhost/phpmyadmin                               ║
+║  ├─ Create database: aurelia_coffee                                  ║
+║  ├─ Select the database                                              ║
+║  ├─ Click "Import" tab                                               ║
+║  ├─ Choose file: coffee-shop/database.sql                            ║
+║  └─ Click "Go" and wait for success                                  ║
+║                                                                       ║
+║  Step 3: Login to Admin Panel                                        ║
+║  ├─ Go to: http://localhost/coffee-shop/admin/login.php              ║
+║  ├─ Email: admin@aureliacoffee.com                                   ║
+║  ├─ Password: admin123                                               ║
+║  └─ Click "Login to Admin Panel"                                     ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  📋 IMPORTANT URLS                                                    ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  Frontend Website:                                                   ║
+║  http://localhost/coffee-shop                                        ║
+║                                                                       ║
+║  Admin Login:                                                        ║
+║  http://localhost/coffee-shop/admin/login.php                        ║
+║                                                                       ║
+║  Admin Dashboard:                                                    ║
+║  http://localhost/coffee-shop/admin/index.php                        ║
+║                                                                       ║
+║  Debug Tool (if issues):                                             ║
+║  http://localhost/coffee-shop/admin/debug.php                        ║
+║                                                                       ║
+║  Connection Test:                                                    ║
+║  http://localhost/coffee-shop/admin/test-connection.php              ║
+║                                                                       ║
+║  phpMyAdmin:                                                         ║
+║  http://localhost/phpmyadmin                                         ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  🔐 DEFAULT CREDENTIALS                                               ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  Admin Email:    admin@aureliacoffee.com                             ║
+║  Admin Password: admin123                                            ║
+║                                                                       ║
+║  ⚠️  IMPORTANT: Change password after first login!                   ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  🐛 TROUBLESHOOTING                                                   ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  Problem: Blank page or error                                        ║
+║  Solution: Run debug tool                                            ║
+║  → http://localhost/coffee-shop/admin/debug.php                      ║
+║                                                                       ║
+║  Problem: Can't login                                                ║
+║  Solution: Run connection test                                       ║
+║  → http://localhost/coffee-shop/admin/test-connection.php            ║
+║                                                                       ║
+║  Problem: Database error                                             ║
+║  Solution:                                                           ║
+║  1. Check MySQL is running (green in XAMPP)                          ║
+║  2. Check database exists in phpMyAdmin                              ║
+║  3. Re-import database.sql if needed                                 ║
+║                                                                       ║
+║  Problem: 404 Not Found                                              ║
+║  Solution:                                                           ║
+║  1. Check project is in: C:\xampp\htdocs\coffee-shop                 ║
+║  2. Use correct URL with /coffee-shop/ in path                       ║
+║  3. Check Apache is running                                          ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  📚 DOCUMENTATION FILES                                               ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  README.md                    - Complete project documentation       ║
+║  SETUP_GUIDE.md               - 5-minute setup guide                 ║
+║  ADMIN_PANEL_FIX_GUIDE.md     - Detailed troubleshooting             ║
+║  ADMIN_PANEL_SOLUTION.md      - Complete solution guide              ║
+║  QUICK_START.txt              - This file                            ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  ✅ VERIFICATION CHECKLIST                                            ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  [ ] XAMPP Apache running (green)                                    ║
+║  [ ] XAMPP MySQL running (green)                                     ║
+║  [ ] Database aurelia_coffee exists                                  ║
+║  [ ] Can access admin login page                                     ║
+║  [ ] Can login with credentials                                      ║
+║  [ ] Dashboard shows statistics                                      ║
+║  [ ] Sidebar menu visible                                            ║
+║  [ ] Can navigate to Products/Orders                                 ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  🎯 ADMIN PANEL FEATURES                                              ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  ✓ Dashboard with statistics                                         ║
+║  ✓ Product management (add, edit, delete)                            ║
+║  ✓ Order management (view, update status)                            ║
+║  ✓ User management                                                   ║
+║  ✓ Coupon management                                                 ║
+║  ✓ Review approval system                                            ║
+║  ✓ Low stock alerts                                                  ║
+║  ✓ Sales analytics                                                   ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  💡 TIPS                                                              ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  • Always start XAMPP before accessing website                       ║
+║  • Use Chrome or Firefox for best experience                         ║
+║  • Clear browser cache if styles look broken (Ctrl+F5)               ║
+║  • Run debug tool when something doesn't work                        ║
+║  • Keep database backed up regularly                                 ║
+║  • Change default admin password immediately                         ║
+║                                                                       ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║  🆘 NEED HELP?                                                        ║
+╠═══════════════════════════════════════════════════════════════════════╣
+║                                                                       ║
+║  1. Run debug tool first:                                            ║
+║     http://localhost/coffee-shop/admin/debug.php                     ║
+║                                                                       ║
+║  2. Check documentation:                                             ║
+║     Read ADMIN_PANEL_FIX_GUIDE.md                                    ║
+║                                                                       ║
+║  3. Check error logs:                                                ║
+║     C:\xampp\apache\logs\error.log                                   ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+                        🎉 ENJOY YOUR COFFEE SHOP! ☕

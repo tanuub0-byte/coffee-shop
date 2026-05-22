@@ -1,0 +1,239 @@
+╔══════════════════════════════════════════════════════════════════╗
+║          ADMIN PANEL NAHI DIKHA? - COMPLETE SOLUTION            ║
+║                    (Hindi/Hinglish Guide)                        ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🔴 PROBLEM: Admin panel show nahi ho raha hai
+
+📋 SOLUTION (3 SIMPLE STEPS):
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 1: COMPLETE TEST RUN KARO                                  │
+└──────────────────────────────────────────────────────────────────┘
+
+Browser mein ye URL kholo:
+→ http://localhost/coffee-shop/admin/test-admin-panel.php
+
+Ye tool check karega:
+✓ Database connected hai ya nahi
+✓ Saare tables exist karte hain ya nahi
+✓ Admin user hai ya nahi
+✓ Saare admin files hain ya nahi
+✓ Sessions kaam kar rahe hain ya nahi
+
+Agar koi problem hai, ye tool batayega aur solution dega!
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 2: DATABASE IMPORT KARO (Agar tables missing hain)         │
+└──────────────────────────────────────────────────────────────────┘
+
+1. phpMyAdmin kholo:
+   → http://localhost/phpmyadmin
+
+2. Left side mein "aurelia_coffee" database select karo
+
+3. Upar "Import" tab pe click karo
+
+4. "Choose File" button pe click karo
+
+5. Select karo: database_fresh.sql file
+   (Location: coffee-shop/database_fresh.sql)
+
+6. Neeche "Go" button pe click karo
+
+7. Wait karo... "Import has been successfully finished" dikhe
+
+✅ Done! Database ready hai!
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 3: ADMIN LOGIN KARO                                        │
+└──────────────────────────────────────────────────────────────────┘
+
+Browser mein ye URL kholo:
+→ http://localhost/coffee-shop/admin/login.php
+
+Login credentials:
+📧 Email: admin@aureliacoffee.com
+🔑 Password: admin123
+
+"Login" button pe click karo
+
+✅ Admin dashboard dikhai dega!
+
+═══════════════════════════════════════════════════════════════════
+
+🔍 AGAR ABHI BHI PROBLEM HAI?
+
+Problem 1: "Page not found" (404 error)
+─────────────────────────────────────────
+Reason: Files galat location mein hain
+
+Solution:
+1. Check karo ki folder structure sahi hai:
+   C:\xampp\htdocs\coffee-shop\admin\login.php
+
+2. URL sahi hai:
+   http://localhost/coffee-shop/admin/login.php
+   (NOT: http://localhost/admin/login.php)
+
+Problem 2: Blank white page dikha
+─────────────────────────────────────────
+Reason: PHP error hai
+
+Solution:
+1. XAMPP Control Panel kholo
+2. Apache ke samne "Config" button pe click karo
+3. "PHP (php.ini)" select karo
+4. Find karo: display_errors = Off
+5. Change karo: display_errors = On
+6. Save karo aur Apache restart karo
+7. Ab error message dikhega
+
+Problem 3: Database connection error
+─────────────────────────────────────────
+Reason: MySQL running nahi hai ya database nahi hai
+
+Solution:
+1. XAMPP Control Panel mein check karo:
+   - Apache: Running (green)
+   - MySQL: Running (green)
+
+2. Agar MySQL red hai:
+   - "Start" button pe click karo
+   - Agar start nahi ho raha:
+     → Port 3306 already use mein hai
+     → XAMPP Config → MySQL → my.ini
+     → Port change karo 3306 se 3307
+
+3. Database check karo:
+   - phpMyAdmin kholo
+   - Left side mein "aurelia_coffee" dikna chahiye
+   - Agar nahi dikha, database import karo (Step 2)
+
+Problem 4: "Invalid email or password"
+─────────────────────────────────────────
+Reason: Admin user nahi hai ya password wrong hai
+
+Solution:
+1. Ye tool run karo:
+   http://localhost/coffee-shop/admin/login-test.php
+
+2. Ye automatically admin user create kar dega
+
+3. Ya manually phpMyAdmin mein ye query run karo:
+
+   INSERT INTO users (name, email, password, role) 
+   VALUES (
+       'Admin User',
+       'admin@aureliacoffee.com',
+       '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+       'admin'
+   );
+
+Problem 5: Login ke baad dashboard nahi dikha
+─────────────────────────────────────────
+Reason: Session issue ya redirect problem
+
+Solution:
+1. Browser cookies clear karo:
+   - Ctrl + Shift + Delete
+   - "Cookies" select karo
+   - "Clear data" pe click karo
+
+2. Incognito/Private window mein try karo
+
+3. Different browser try karo (Chrome, Firefox, Edge)
+
+═══════════════════════════════════════════════════════════════════
+
+📁 ADMIN PANEL KE SAARE PAGES:
+
+Dashboard:       /admin/index.php
+Products:        /admin/products.php
+Add Product:     /admin/add-product.php
+Edit Product:    /admin/edit-product.php
+Categories:      /admin/categories.php
+Orders:          /admin/orders.php
+Order Details:   /admin/order-details.php
+Users:           /admin/users.php
+Reviews:         /admin/reviews.php
+Coupons:         /admin/coupons.php
+Newsletter:      /admin/newsletter.php
+Settings:        /admin/settings.php
+
+Ye saare pages ban chuke hain! ✅
+
+═══════════════════════════════════════════════════════════════════
+
+🛠️ USEFUL TOOLS:
+
+Complete Test:
+→ http://localhost/coffee-shop/admin/test-admin-panel.php
+
+Login Test:
+→ http://localhost/coffee-shop/admin/login-test.php
+
+Password Reset:
+→ http://localhost/coffee-shop/admin/reset-password.php
+
+Help Center:
+→ http://localhost/coffee-shop/admin-help.html
+
+═══════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST (Ye sab check karo):
+
+□ XAMPP Apache running hai (green)
+□ XAMPP MySQL running hai (green)
+□ Database 'aurelia_coffee' exist karta hai
+□ Database mein saare tables hain (users, products, orders, etc.)
+□ Admin user database mein hai
+□ Files htdocs/coffee-shop folder mein hain
+□ URL sahi hai: http://localhost/coffee-shop/admin/login.php
+□ Browser cookies enabled hain
+
+═══════════════════════════════════════════════════════════════════
+
+💡 PRO TIPS:
+
+1. Hamesha XAMPP Control Panel mein Apache aur MySQL green hone chahiye
+
+2. Agar koi error aaye, browser console check karo:
+   - F12 press karo
+   - "Console" tab dekho
+   - Red errors dikhe toh screenshot lo
+
+3. Database import karne se pehle purana database backup lo:
+   - phpMyAdmin → aurelia_coffee → Export
+
+4. Admin panel access karne se pehle normal website check karo:
+   - http://localhost/coffee-shop
+   - Agar ye nahi khula, toh admin bhi nahi khulega
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 QUICK START (Sabse Fast Method):
+
+1. XAMPP start karo (Apache + MySQL)
+2. http://localhost/coffee-shop/admin/test-admin-panel.php kholo
+3. Jo bhi problem dikhe, uska solution follow karo
+4. http://localhost/coffee-shop/admin/login.php pe jao
+5. Login karo: admin@aureliacoffee.com / admin123
+6. Done! ✅
+
+═══════════════════════════════════════════════════════════════════
+
+📞 AGAR PHIR BHI PROBLEM HAI:
+
+1. Screenshot lo error ka
+2. Browser console check karo (F12)
+3. XAMPP error logs check karo:
+   C:\xampp\apache\logs\error.log
+
+4. Test tool run karo aur results dekho
+
+═══════════════════════════════════════════════════════════════════
+
+Created: 2026
+Language: Hindi/Hinglish
+For: AURÉLIA COFFEE LOUNGE Admin Panel
